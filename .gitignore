@@ -3,6 +3,11 @@
 /target/
 
 # ========== JAVA/SPRING BOOT (Backend) ==========
+# Maven build output (backend specific)
+/SSCoworkingSpaceBE/target/
+/SSCoworkingSpaceBE/.mvn/
+/SSCoworkingSpacebe/.vscode/
+
 # Compiled class files
 *.class
 

@@ -76,15 +76,4 @@ public class Resource {
                 "    description='" + description +
                 '}';
     }
-
-    /**
-     * Compares this resource with another resource to determine equality.
-     *
-     * @param resource the resource to compare with this resource
-     * @return true if the IDs of both resources are equal, false otherwise
-     */
-    public boolean equals(Resource resource) {
-        return this.id == resource.getId();
-    }
-
 }

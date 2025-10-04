@@ -23,7 +23,7 @@ public class BillingService {
     private final BillingRepository billingRepository;
     private final UserService userService;
     private final ReservationService reservationService;
-    private final ResourceReservationService resourceReservationService;
+    // private final ResourceReservationService resourceReservationService;
     // private final OfficeReservationService reservationService;
 
     public List<Billing> getAllBills() {

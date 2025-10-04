@@ -31,10 +31,11 @@
 		<java.version>17</java.version>
 		<maven.compiler.source>17</maven.compiler.source>
 		<maven.compiler.target>17</maven.compiler.target>
-		<node.version>v20.18.0</node.version>
+		<node.version>v20.19.0</node.version>
 		<npm.version>10.8.2</npm.version>
 		<frontend-maven-plugin.version>1.15.0</frontend-maven-plugin.version>
 		<frontend.working.directory>SSCoworkingSpaceFE</frontend.working.directory>
+		<backend.source.directory>SSCoworkingSpaceBE/src</backend.source.directory>
 	</properties>
 	
 	<dependencies>
@@ -94,45 +95,32 @@
 			<scope>compile</scope>
 		</dependency>
 		
-		<!-- ========== FRONTEND DEPENDENCIES (WebJars for Maven compatibility) ========== -->
+		<!-- ========== FRONTEND DEPENDENCIES (via npm - managed by frontend-maven-plugin) ========== -->
+		<!-- Frontend dependencies are managed through package.json in SSCoworkingSpaceFE directory -->
+		<!-- The frontend-maven-plugin will handle npm install and build processes -->
 		
-		<!-- React and TypeScript support through WebJars -->
-		<dependency>
-			<groupId>org.webjars</groupId>
-			<artifactId>react</artifactId>
-			<version>18.2.0</version>
-		</dependency>
-		<dependency>
-			<groupId>org.webjars</groupId>
-			<artifactId>react-dom</artifactId>
-			<version>18.2.0</version>
-		</dependency>
-		<dependency>
-			<groupId>org.webjars</groupId>
-			<artifactId>react-router-dom</artifactId>
-			<version>6.8.1</version>
-		</dependency>
-		
-		<!-- UI Framework WebJars -->
-		<dependency>
-			<groupId>org.webjars</groupId>
-			<artifactId>bootstrap</artifactId>
-			<version>5.3.0</version>
-		</dependency>
-		<dependency>
-			<groupId>org.webjars</groupId>
-			<artifactId>font-awesome</artifactId>
-			<version>6.4.0</version>
-		</dependency>
-		
-		<!-- WebJar Locator (helps with version-less WebJar paths) -->
+		<!-- Optional: WebJar Locator for any future WebJar integration -->
 		<dependency>
 			<groupId>org.webjars</groupId>
 			<artifactId>webjars-locator-core</artifactId>
+			<optional>true</optional>
 		</dependency>
 	</dependencies>
 
 	<build>
+		<sourceDirectory>${backend.source.directory}/main/java</sourceDirectory>
+		<testSourceDirectory>${backend.source.directory}/test/java</testSourceDirectory>
+		<resources>
+			<resource>
+				<directory>${backend.source.directory}/main/resources</directory>
+			</resource>
+		</resources>
+		<testResources>
+			<testResource>
+				<directory>${backend.source.directory}/test/resources</directory>
+			</testResource>
+		</testResources>
+		
 		<plugins>
 			<!-- ========== BACKEND BUILD PLUGINS ========== -->
 			
@@ -141,6 +129,7 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 				<configuration>
+					<mainClass>com.teamsamuelsagar.coworkingspace.CoworkingspaceApplication</mainClass>
 					<excludes>
 						<exclude>
 							<groupId>org.projectlombok</groupId>
@@ -148,6 +137,13 @@
 						</exclude>
 					</excludes>
 				</configuration>
+				<executions>
+					<execution>
+						<goals>
+							<goal>repackage</goal>
+						</goals>
+					</execution>
+				</executions>
 			</plugin>
 			
 			<!-- Lombok Plugin -->

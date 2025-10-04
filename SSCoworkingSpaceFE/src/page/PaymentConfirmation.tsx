@@ -87,7 +87,7 @@ const PaymentConfirmation: React.FC = () => {
             </Typography>
             <Typography>
               <strong>Desk:</strong>{' '}
-              {desk.description ?? desk.name ?? 'Unknown'}
+              {desk.description ?? 'Unknown'}
             </Typography>
             <Typography>
               <strong>Start Date:</strong> {startDate}

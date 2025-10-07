@@ -1,0 +1,59 @@
+{
+  "name": "sscoworkingspace-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack coworking space management application",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "mvn spring-boot:run",
+    "dev:frontend": "cd SSCoworkingSpaceFE && npm run dev",
+    "build": "mvn clean package",
+    "build:frontend": "cd SSCoworkingSpaceFE && npm run build",
+    "test": "npm run test:frontend && mvn test",
+    "test:frontend": "cd SSCoworkingSpaceFE && npm run test",
+    "lint": "eslint . --fix",
+    "lint:check": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "type-check": "tsc --noEmit",
+    "type-check:frontend": "cd SSCoworkingSpaceFE && npm run type-check",
+    "clean": "mvn clean && cd SSCoworkingSpaceFE && rm -rf dist node_modules",
+    "install:all": "npm install && cd SSCoworkingSpaceFE && npm install"
+  },
+  "workspaces": [
+    "SSCoworkingSpaceFE"
+  ],
+  "devDependencies": {
+    "@eslint/js": "^9.30.1",
+    "@types/node": "^24.0.15",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.30.1",
+    "eslint-config-prettier": "^10.1.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.3.0",
+    "prettier": "^3.6.2",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.35.1"
+  },
+  "engines": {
+    "node": ">=20.19.0",
+    "npm": ">=10.8.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sjlillian/DSD-Cohort-25-Combined.git"
+  },
+  "keywords": [
+    "coworking",
+    "space",
+    "management",
+    "react",
+    "spring-boot",
+    "typescript",
+    "java",
+    "full-stack"
+  ],
+  "author": "DSD Cohort Team",
+  "license": "MIT"
+}

@@ -1,0 +1,43 @@
+{
+  "compilerOptions": {
+    // Base configuration
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    
+    // Strict type checking
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true,
+    
+    // Module resolution
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    
+    // Output
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    
+    // Path mapping for monorepo structure
+    "baseUrl": ".",
+    "paths": {
+      "@shared/*": ["./shared/*"],
+      "@frontend/*": ["./SSCoworkingSpaceFE/src/*"],
+      "@backend/*": ["./SSCoworkingSpaceBE/src/*"]
+    }
+  },
+  
+  // This is a base config - individual projects will reference specific configs
+  "files": [],
+  
+  // References to project-specific TypeScript configs
+  "references": [
+    { "path": "./SSCoworkingSpaceFE" }
+  ]
+}
